@@ -19,7 +19,7 @@ import {
 // Internal routes navigate in the same tab; off-site links open in a new tab
 // (with rel="noopener noreferrer") and carry an external-link icon so they are
 // visually distinguishable from the in-site navigation they sit beside.
-const NavButton: React.FC<{ href: string; active?: boolean; children: React.ReactNode }> = ({href, active = false, children}) => {
+const NavButton: React.FC<{ href: string; active?: boolean; hideOnPhone?: boolean; children: React.ReactNode }> = ({href, active = false, hideOnPhone = false, children}) => {
     const isExternal = href.startsWith('http');
     return (
         <Button
@@ -31,6 +31,14 @@ const NavButton: React.FC<{ href: string; active?: boolean; children: React.Reac
             aria-current={active ? 'page' : undefined}
             sx={(theme) => ({
                 ...navButtonStyle(theme),
+                // A phone gets one row: tighter buttons, and no Home, which the
+                // wordmark beside it already is.
+                [theme.breakpoints.down('sm')]: {
+                    marginX: 0,
+                    minWidth: 0,
+                    ...(hideOnPhone && {display: 'none'}),
+                    '& .MuiButton-endIcon': {display: 'none'},
+                },
                 // "You are here": highlight the link for the current page so the
                 // user can tell where they are within the site.
                 ...(active && {
@@ -52,7 +60,13 @@ const BrandName: React.FC = () => (
         href="/"
         underline="none"
         color="inherit"
-        sx={(theme) => ({...brandNameStyle(theme), display: 'inline-flex', alignItems: 'center', gap: 1})}
+        sx={(theme) => ({
+            ...brandNameStyle(theme),
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 1,
+            [theme.breakpoints.down('sm')]: {marginRight: 0},
+        })}
     >
         <Box component="img" src="/roam-icon.png" alt="" sx={{width: 28, height: 25, imageRendering: 'pixelated'}}/>
         <Typography variant="h6" color="inherit" component="span">
@@ -72,11 +86,17 @@ const TopBar: React.FC = () => {
             sx={(theme) => appBarStyle(theme)}
         >
             <Toolbar sx={(theme) => toolbarStyle(theme)}>
-                <Box sx={(theme) => flexContainerStyle(theme, {flexWrap: 'wrap'})}>
+                <Box sx={(theme) => ({
+                    ...flexContainerStyle(theme, {flexWrap: 'wrap'}),
+                    [theme.breakpoints.down('sm')]: {gap: theme.spacing(1)},
+                })}>
                     <BrandName/>
 
-                    <Box sx={(theme) => flexContainerStyle(theme, {gap: 1})}>
-                        <NavButton href="/" active={isActiveNavLink(pathname, '/')}>Home</NavButton>
+                    <Box sx={(theme) => ({
+                        ...flexContainerStyle(theme, {gap: 1}),
+                        [theme.breakpoints.down('sm')]: {gap: 0},
+                    })}>
+                        <NavButton href="/" hideOnPhone active={isActiveNavLink(pathname, '/')}>Home</NavButton>
                         <NavButton href="/download" active={isActiveNavLink(pathname, '/download')}>Download</NavButton>
                         <NavButton href={REPO_URL}>GitHub</NavButton>
                     </Box>
