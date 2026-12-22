@@ -38,4 +38,10 @@ describe('TopBar', () => {
         render(<TopBar/>);
         expect(screen.getByLabelText('Toggle dark mode')).toBeInTheDocument();
     });
+
+    it('always links home through the wordmark, since a phone hides the Home button', () => {
+        mockPathname = '/download';
+        render(<TopBar/>);
+        expect(screen.getByRole('link', {name: 'Roam'})).toHaveAttribute('href', '/');
+    });
 });

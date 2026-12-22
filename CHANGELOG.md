@@ -4,6 +4,10 @@ All notable changes to the Roam website are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- On a phone the top bar is one row instead of three: the Home button is left to the wordmark, which already links home, and the buttons sit closer together.
+
 ## [0.3.9] - 2026-11-19
 
 ### Fixed
