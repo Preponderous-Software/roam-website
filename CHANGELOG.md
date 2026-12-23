@@ -4,6 +4,8 @@ All notable changes to the Roam website are documented here.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-23
+
 ### Added
 
 - The site keeps its own visit statistics (footfall): no cookies, no third party, and a lasting browser ID only after a yes. The privacy text says what is and is not recorded.
