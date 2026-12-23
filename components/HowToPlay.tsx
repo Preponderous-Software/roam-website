@@ -39,7 +39,7 @@ const Mode: React.FC<{
             <Typography variant="h6" component="h3" sx={{fontWeight: 600}}>
                 {title}
             </Typography>
-            {badge ? <Chip size="small" label={badge} color="secondary" variant="outlined"/> : null}
+            {badge ? <Chip size="small" label={badge} variant="outlined"/> : null}
         </Stack>
         {children}
     </Paper>

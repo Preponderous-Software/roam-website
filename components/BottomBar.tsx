@@ -36,7 +36,7 @@ const VersionNumber: React.FC<{ version: string }> = ({version}) => (
 
 // A quiet same-tab link back to the author's portfolio, shared across the author's sites.
 const PortfolioLink: React.FC = () => (
-    <Typography variant="body2" color="inherit" component="div" sx={{opacity: 0.8}}>
+    <Typography variant="body2" color="inherit" component="div">
         More by Daniel Stephenson →{' '}
         <Link href="https://danielstephenson.dev" color="inherit">danielstephenson.dev</Link>
     </Typography>

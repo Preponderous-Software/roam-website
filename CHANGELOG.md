@@ -4,6 +4,10 @@ All notable changes to the Roam website are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- The "No install" label and the footer's portfolio line are dark enough, or light enough, to read in light mode.
+
 ### Changed
 
 - On a phone the top bar is one row instead of three: the Home button is left to the wordmark, which already links home, and the buttons sit closer together.
