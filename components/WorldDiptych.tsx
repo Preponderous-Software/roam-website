@@ -3,6 +3,7 @@ import PauseIcon from '@mui/icons-material/Pause';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import React from 'react';
 import {PLAY_3D_URL} from '../utils/site';
+import {recordAction} from '../footfall/client';
 
 // One Roam world shown twice, side by side: drawn by the game's own 2D room
 // renderer, and exported by roam-usd and rendered in 3D by Strata. Both are
@@ -194,7 +195,7 @@ const WorldDiptych: React.FC = () => {
                         <Link href="https://github.com/Preponderous-Software/roam-usd" target="_blank" rel="noopener noreferrer">roam-usd</Link>
                         {' '}and rendered by{' '}
                         <Link href="https://github.com/Preponderous-Software/strata" target="_blank" rel="noopener noreferrer">Strata</Link>.{' '}
-                        <Link href={PLAY_3D_URL}>Try the 3D view in your browser</Link>.
+                        <Link href={PLAY_3D_URL} onClick={() => recordAction('play-in-3d')}>Try the 3D view in your browser</Link>.
                     </Typography>
                 </Box>
             </Box>

@@ -61,6 +61,7 @@ const BottomBar: React.FC<BottomBarProps> = ({version}) => {
                     <Box sx={{display: 'flex', alignItems: 'center', flexWrap: 'wrap', columnGap: 2, rowGap: 0.5}}>
                         <VersionNumber version={version}/>
                         <PortfolioLink/>
+                        <Link href="/privacy" color="inherit" variant="body2">Privacy</Link>
                     </Box>
 
                     <Box sx={(theme) => flexContainerStyle(theme, {gap: 1})}>

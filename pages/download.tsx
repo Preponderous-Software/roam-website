@@ -10,6 +10,7 @@ import HowToPlay from '../components/HowToPlay';
 import SectionDivider from '../components/SectionDivider';
 import {pageStyle} from '../styles/styles';
 import {PLAY_URL} from '../utils/site';
+import {recordAction} from '../footfall/client';
 
 const version = require('../package.json').version;
 
@@ -35,6 +36,7 @@ const DownloadPage: NextPage = () => (
                     size="large"
                     startIcon={<PlayArrowIcon/>}
                     href={PLAY_URL}
+                    onClick={() => recordAction('play-in-browser')}
                     sx={{mt: 3}}
                 >
                     Or play in browser

@@ -117,3 +117,8 @@ Four optional environment variables, read by the server at runtime only, control
 
 A new page under `pages/` must also be added to `PAGE_ROUTES` in
 [`utils/page-view-policy.ts`](utils/page-view-policy.ts) to be counted; a test fails until it is.
+
+## Visit records (footfall)
+
+`FOOTFALL_DIR` (server, read at run time): the folder visit records are written to. Unset, nothing is recorded and
+no question is asked. See the README.

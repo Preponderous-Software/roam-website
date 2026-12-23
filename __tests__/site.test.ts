@@ -36,7 +36,7 @@ describe('SITE_ORIGIN', () => {
 
 describe('SITEMAP_PATHS', () => {
     it('lists the home page, the download page and the in-browser build', () => {
-        expect(SITEMAP_PATHS).toEqual(['/', '/download', PLAY_URL]);
+        expect(SITEMAP_PATHS).toEqual(['/', '/download', PLAY_URL, '/privacy']);
     });
 
     it('holds only rooted paths', () => {
