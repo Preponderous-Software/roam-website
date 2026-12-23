@@ -3,6 +3,7 @@ import React, {useEffect, useMemo, useState} from 'react';
 import {Box, createTheme, CssBaseline, ThemeProvider} from '@mui/material';
 import {ColorModeContext} from '../utils/ColorModeContext';
 import {COLOR_MODE_STORAGE_KEY, ColorMode, resolveInitialColorMode} from '../utils/colorMode';
+import {SiteFootfall} from '../components/SiteFootfall';
 import '../styles/globals.css';
 
 function MyApp({Component, pageProps}: AppProps) {
@@ -116,6 +117,7 @@ function MyApp({Component, pageProps}: AppProps) {
                     Skip to main content
                 </Box>
                 <Component {...pageProps} />
+                <SiteFootfall/>
             </ThemeProvider>
         </ColorModeContext.Provider>
     )

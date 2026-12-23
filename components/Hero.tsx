@@ -6,6 +6,7 @@ import React from 'react';
 import SpriteStrip from './SpriteStrip';
 import WorldDiptych from './WorldDiptych';
 import {PLAY_URL, REPO_URL} from '../utils/site';
+import {recordAction} from '../footfall/client';
 
 // Landing hero: the game name, its one-line pitch, the calls to action
 // (play in the browser / download / source), one world shown in 2D and in 3D, and a strip of the
@@ -35,7 +36,7 @@ const Hero: React.FC = () => (
             surroundings — survive, craft, farm, and build a home in the wild.
         </Typography>
         <Stack direction={{xs: 'column', sm: 'row'}} spacing={2} justifyContent="center" sx={{mt: 4}}>
-            <Button variant="contained" size="large" startIcon={<PlayArrowIcon/>} href={PLAY_URL}>
+            <Button variant="contained" size="large" startIcon={<PlayArrowIcon/>} href={PLAY_URL} onClick={() => recordAction('play-in-browser')}>
                 Play in browser
             </Button>
             <Button variant="contained" size="large" startIcon={<DownloadIcon/>} href="/download">

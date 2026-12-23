@@ -28,7 +28,7 @@ export const absoluteUrl = (path: string): string =>
 // Every indexable page on this host, listed in /sitemap.xml. PLAY_URL is served
 // by the separate in-browser build container on this same host, not by this
 // app, but it is a page of the site so it belongs in the sitemap too.
-export const SITEMAP_PATHS: readonly string[] = ['/', '/download', PLAY_URL];
+export const SITEMAP_PATHS: readonly string[] = ['/', '/download', PLAY_URL, '/privacy'];
 
 // The Roam release the prominent "Download" buttons resolve to. The game itself
 // is versioned independently of this website; keep this in step with the latest

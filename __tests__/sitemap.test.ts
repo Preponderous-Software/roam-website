@@ -42,6 +42,7 @@ describe('GET /sitemap.xml', () => {
             'https://roam.preponderous.org/',
             'https://roam.preponderous.org/download',
             'https://roam.preponderous.org/play',
+            'https://roam.preponderous.org/privacy',
         ]);
     });
 

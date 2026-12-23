@@ -9,6 +9,7 @@ RUN npm ci
 # Bundle the Next.js app source
 COPY components ./components
 COPY pages ./pages
+COPY footfall ./footfall
 COPY public ./public
 COPY styles ./styles
 COPY utils ./utils

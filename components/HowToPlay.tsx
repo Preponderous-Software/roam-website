@@ -6,6 +6,7 @@ import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import React from 'react';
 import {sectionHeaderStyle} from '../styles/styles';
 import {PLAY_URL, REPO_URL} from '../utils/site';
+import {recordAction} from '../footfall/client';
 
 // A monospace command block for the copy-pasteable launch commands.
 const Command: React.FC<{ children: React.ReactNode }> = ({children}) => (
@@ -85,6 +86,7 @@ const HowToPlay: React.FC = () => (
                         variant="contained"
                         startIcon={<PlayArrowIcon/>}
                         href={PLAY_URL}
+                        onClick={() => recordAction('play-in-browser')}
                         sx={{mt: 2}}
                     >
                         Play in browser

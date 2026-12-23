@@ -78,9 +78,10 @@ When the server is given a trace key in `USAGE_REPORTING_KEY`, it reports one `p
 HTML page it serves to [trace](https://trace.danielstephenson.dev), as the program `roam-website`,
 carrying the page's path (for example `/download` — never a query string or fragment) and the site
 version. Nothing about the visitor is sent: no IP address, user agent, cookie, session, account or
-referrer. No script is added to any page — the report is made by the server (Next.js middleware),
+referrer. Page views need no script — that report is made by the server (Next.js middleware),
 so the key never reaches the browser — and crawlers, uptime monitors, prefetches, API calls,
-assets and 404s are not counted.
+assets and 404s are not counted. When visit records are kept (below), one event is also sent for each of
+the site's own named actions, with the action's name, the page and the site version.
 
 Every page view also carries a random **installation ID** for the server (the tag `install`), so
 trace can count installations of the site rather than raw events. It is a UUID made when the
@@ -107,6 +108,14 @@ Reporting is off unless a key is set, and any of these turns it off:
 its middleware sees (any path outside `/_next/` and `/api/` without a file extension), the server logs one line saying whether reporting is on and, if it is off, which switch
 turned it off. The only case with no line is a missing key with none of the other switches set,
 so a site that was never configured stays quiet. Details: https://danielstephenson.dev/usage-reporting
+
+## Visit records (footfall)
+
+The site keeps its own visit statistics: pages, the moves between them, named actions and problems, as the
+[`/privacy`](pages/privacy.tsx) page says. They are appended to daily files in `FOOTFALL_DIR` (`/footfall` in the container); with it
+unset, nothing is recorded. Named actions are also reported to trace as counts (action name, page and site
+version), under the same switches as usage reporting. The route list and action names are in
+[`utils/footfall-options.ts`](utils/footfall-options.ts).
 
 ## License
 
