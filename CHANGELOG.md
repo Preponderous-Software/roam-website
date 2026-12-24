@@ -4,6 +4,10 @@ All notable changes to the Roam website are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- A content security policy, in report-only form: it lists what a page may load and blocks nothing yet. No reports are sent.
+
 ## [0.4.0] - 2026-12-23
 
 ### Added
