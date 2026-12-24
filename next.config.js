@@ -5,8 +5,8 @@
 const CONTENT_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data:",
   "media-src 'self'",
   "connect-src 'self'",
@@ -21,12 +21,19 @@ const contentPolicyHeaders = {
   headers: [{ key: 'Content-Security-Policy-Report-Only', value: CONTENT_POLICY }],
 }
 
+// The font files carry their upstream version in the name (styles/fonts.css), so
+// a changed font is a new address: safe to keep for a year.
+const fontCacheHeaders = {
+  source: '/fonts/:path*',
+  headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   // `next dev` runs its own code with eval, which the policy rightly dislikes.
   async headers() {
-    return process.env.NODE_ENV === 'development' ? [] : [contentPolicyHeaders]
+    return process.env.NODE_ENV === 'development' ? [fontCacheHeaders] : [fontCacheHeaders, contentPolicyHeaders]
   },
   // GET /version.json answers with the version this build was made from
   // (pages/api/version.ts), so a deploy can be verified by the version it
