@@ -25,6 +25,12 @@ describe('the content policy', () => {
         expect(objects).toBe("'none'");
     });
 
+    it('loads fonts and styles from this site only', async () => {
+        const {'style-src': styles, 'font-src': fonts} = await directives();
+        expect(styles).toBe("'self' 'unsafe-inline'");
+        expect(fonts).toBe("'self'");
+    });
+
     it('sends no report about a visitor anywhere', async () => {
         const policy = await directives();
         expect(Object.keys(policy)).not.toContain('report-uri');
